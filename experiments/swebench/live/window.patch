@@ -1,0 +1,14 @@
+--- a/mod.py
++++ b/mod.py
+@@ -175,8 +175,10 @@
+                     p *= int(cp/cq)
+                     ok = True
+             if not ok:
++                q = cq*q
++                if cp.is_Integer and q.is_Integer and p.is_integer:
++                    cp %= q
+                 p = cp*p
+-                q = cq*q
+ 
+         # simple -1 extraction
+         if p.could_extract_minus_sign() and q.could_extract_minus_sign():

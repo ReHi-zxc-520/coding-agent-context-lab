@@ -1,38 +1,44 @@
 # Coding Agent Context Lab
 
-Coding Agent 修一个真实 Issue 时，需要把多少历史重新发给模型？这个项目以 mini-SWE-agent 执行轨迹为输入，比较历史保留策略，并记录它们在哪一步开始丢失信息。
+编程助手修复同一个缺陷时，哪些历史信息值得再次发给模型？本项目将上下文策略接入 Agent 的模型查询入口，保留完整执行记录，比较输入体积、真实模型用量、补丁正确性和按时提交情况。
 
-## 实验 01 · SymPy 取模化简
+**在 5 个开源仓库的 15 条轨迹上，保留最近三轮使累计可见文本减少 60.16%；额外保留最近一次失败轮，仍减少 59.46%。** 精确去重只在 4 题中节省文本。真实模型修复实验还发现，在相同提示下，第一次不同的编辑就可能改变整个结果。[详细中文项目汇报](report/PROJECT_REPORT.md) · [逐题数据](experiments/multi/results.json)
 
-案例来自 SWE-bench Verified 的 `sympy__sympy-15599`，涉及整数符号表达式 `Mod(3*i, 2)` 的化简。数据集发布者记录的模型标签为 `gpt-5-mini`，轨迹含 13 次模型回复。原运行退出状态为 Submitted，发布者给出的 resolved 为 false。[上游改动](https://github.com/sympy/sympy/pull/15599) · [轨迹数据集](https://huggingface.co/datasets/tarsur385/swebench-verified-trajectories)
+![15 个实例中三种策略相对于完整历史的累计可见文本节省百分比](report/offline-savings.png)
 
-| 策略 | 13 次请求累计可见文本字节 | 相对完整历史减少 |
-| --- | ---: | ---: |
-| 完整历史 | 350,119 | — |
-| 固定任务说明，保留最近 3 个完整交互轮次 | 174,393 | 50.2% |
-| 固定完整历史，对逐字相同的工具输出保留首份并引用 | 289,369 | 17.4% |
+## 如何读这个项目
 
-**从一条轨迹理解差别。** 第 2 步读取了 `sympy/core/mod.py`。第 3 步尝试打补丁，命令报错。第 4 步再读同一文件，两次结果逐字相同。去重策略可以用一条指向第 2 步输出的消息位置引用代替重复文本，原文仍在上下文中。第 5 步成功写入，第 6 步同一条读取命令返回了新内容，策略完整保留了它。相比之下，滑动窗口在第 7 次请求时已经移除了第 3 步的报错详情。[逐步结果](experiments/sympy-15599/result.json)
+| 想回答的问题 | 对应实现和证据 |
+| --- | --- |
+| 模型每一步究竟看见哪些消息？ | [四种策略](policies.py)与 [mini-SWE-agent 2.1.0 适配器](integration/README.md) |
+| 首个 SymPy 案例能否代表其他仓库？ | [首个演示](experiments/sympy-15599/README.md)、[固定 15 题的离线回放](experiments/multi/README.md) |
+| 输入更短能省多少 token？是否修好并交付？ | [真实模型运行器](live_runner.py)、[两项 more-itertools 任务](benchmark/README.md)、[12 次运行明细](report/repair-trials.csv) |
+| 过早丢掉旧报错会发生什么？ | [受控记忆实验](context_probe.py)、[模型实际输入和答案](experiments/recall) |
+| 在真实 SWE-bench 实例上，补丁能否通过原项目的回归测试？ | [SymPy 81 项测试与校准](experiments/swebench/README.md)、[新生成的候选补丁](experiments/swebench/live) |
 
-**指标口径。** 在每个已记录的模型回复之前，统计当时可见的消息正文、工具名和参数的 UTF-8 字节，再跨请求求和。排除接口封装、消息 ID 和导出器附加字段。三种策略都沿用同一条已录制的动作序列。实际 token、缓存命中、费用和更换策略后的修复成功率需通过在线对照实验测量。本实验处理单任务文本轨迹。
+## 快速复现
 
-## 本地复现
-
-使用 Python 3.10+ 和 curl。首次下载公开轨迹后可离线回放，无需模型凭据。下列命令在仓库根目录执行。
+在仓库根目录执行。下面三条操作只用 Python 标准库，测试和评分针对仓库中已审阅的公开样例。
 
 ```sh
-dataset=https://huggingface.co/datasets/tarsur385/swebench-verified-trajectories
-revision=773748a7c1222e8a642a7059821498e14293562a
-instance=sympy__sympy-15599
-curl -fL "$dataset/resolve/$revision/swebench_verified_raw/gpt-5-mini/$instance/$instance.traj.json" -o sample.traj.json
-python3 -c "import hashlib, pathlib; assert hashlib.sha256(pathlib.Path('sample.traj.json').read_bytes()).hexdigest() == 'd060bea90a5ecb1e33214cbf458e43d93810f2b455fa9e714e039af4f7ac1a28'"
 python3 -m unittest discover -s tests -v
-python3 replay.py sample.traj.json > /tmp/context-lab-result.json
-diff -u experiments/sympy-15599/result.json /tmp/context-lab-result.json
+python3 report/live_summary.py > /tmp/context-repairs.csv
+diff -u report/repair-trials.csv /tmp/context-repairs.csv
 ```
 
-## 阅读与开发顺序
+若要按原动作重新计算 15 题，执行下列命令。首次下载要求网络可用；后续直接读取固定版本并校验 SHA-256。
 
-1. 阅读 [mini-SWE-agent 核心循环](https://github.com/SWE-agent/mini-swe-agent/blob/main/src/minisweagent/agents/default.py)，跟踪一次模型请求、一次工具返回和下一轮消息。
-2. 在本仓库 [replay.py](replay.py) 对照同一步的三种历史长度，修改 `--keep` 检查窗口大小的影响。[测试](tests/test_replay.py) 涵盖多工具返回、中文参数、退出标记与文件内容变动。
-3. 下一个里程碑是把历史选择接入真实模型调用，同时保留原始轨迹。用相同模型和预算生成两版补丁，再用 [SWE-bench 官方评测](https://www.swebench.com/SWE-bench/guides/evaluation/) 比较解决题数和实际用量。
+```sh
+python3 experiments/multi/run.py --cache /tmp/context-lab-traces > /tmp/context-multi.json
+diff -u experiments/multi/results.json /tmp/context-multi.json
+```
+
+若要重新生成补丁，在已登录且有模型访问权限的 Codex CLI 环境中执行。每步启动独立会话，动作仅含读取文件、替换唯一文本和提交。该操作消耗模型配额；实际输出可随采样变化。
+
+```sh
+python3 live_runner.py --workspace benchmark/windowed --task-file benchmark/windowed/prompt.txt \
+  --policy compact --keep 1 --model gpt-6.2-sol --max-steps 6 \
+  --output /tmp/windowed.json --write-patch /tmp/windowed.patch
+```
+
+逐步回放字节、服务端输入 token 与实际账单采用不同口径。报告列出模型、任务来源、缓存 token、运行限制、各项验收标准，以及哪些结论仍需在更长任务上检验。

@@ -1,0 +1,11 @@
+--- a/mod.py
++++ b/mod.py
+@@ -175,6 +175,8 @@
+                     p *= int(cp/cq)
+                     ok = True
+             if not ok:
++                if cp.is_Integer and cq.is_Integer and q == S.One and p.is_integer:
++                    cp %= cq
+                 p = cp*p
+                 q = cq*q
+ 

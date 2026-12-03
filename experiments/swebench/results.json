@@ -1,0 +1,40 @@
+{
+  "instance": "sympy__sympy-15599",
+  "base_commit": "5e17a90c19f7eecfa10c1ab872648ae7e2131323",
+  "variants": {
+    "unmodified": {
+      "FAIL_TO_PASS": {
+        "passed": 0,
+        "failed": [
+          "test_Mod"
+        ]
+      },
+      "PASS_TO_PASS": {
+        "passed": 80,
+        "failed": []
+      }
+    },
+    "archived_candidate": {
+      "FAIL_TO_PASS": {
+        "passed": 0,
+        "failed": [
+          "test_Mod"
+        ]
+      },
+      "PASS_TO_PASS": {
+        "passed": 80,
+        "failed": []
+      }
+    },
+    "reference": {
+      "FAIL_TO_PASS": {
+        "passed": 1,
+        "failed": []
+      },
+      "PASS_TO_PASS": {
+        "passed": 80,
+        "failed": []
+      }
+    }
+  }
+}

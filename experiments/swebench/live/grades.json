@@ -1,0 +1,70 @@
+{
+  "full": {
+    "instance": "sympy__sympy-15599",
+    "base_commit": "5e17a90c19f7eecfa10c1ab872648ae7e2131323",
+    "variants": {
+      "candidate": {
+        "FAIL_TO_PASS": {
+          "passed": 1,
+          "failed": []
+        },
+        "PASS_TO_PASS": {
+          "passed": 80,
+          "failed": []
+        }
+      }
+    },
+    "candidate_source_sha256": "965dc6dbf9c55368a784f6570a49068c65de60323e03c05ec630151f6a2fe422"
+  },
+  "window": {
+    "instance": "sympy__sympy-15599",
+    "base_commit": "5e17a90c19f7eecfa10c1ab872648ae7e2131323",
+    "variants": {
+      "candidate": {
+        "FAIL_TO_PASS": {
+          "passed": 1,
+          "failed": []
+        },
+        "PASS_TO_PASS": {
+          "passed": 80,
+          "failed": []
+        }
+      }
+    },
+    "candidate_source_sha256": "ecd68863e41c8b6417efd3b8797494e069bc4cda73c927bbfb351a6796b814d7"
+  },
+  "dedup": {
+    "instance": "sympy__sympy-15599",
+    "base_commit": "5e17a90c19f7eecfa10c1ab872648ae7e2131323",
+    "variants": {
+      "candidate": {
+        "FAIL_TO_PASS": {
+          "passed": 1,
+          "failed": []
+        },
+        "PASS_TO_PASS": {
+          "passed": 80,
+          "failed": []
+        }
+      }
+    },
+    "candidate_source_sha256": "d6eb4002e68821f5dda6f842be1175aff8b3bb85094e9c4aa7418e8c93139776"
+  },
+  "compact": {
+    "instance": "sympy__sympy-15599",
+    "base_commit": "5e17a90c19f7eecfa10c1ab872648ae7e2131323",
+    "variants": {
+      "candidate": {
+        "FAIL_TO_PASS": {
+          "passed": 1,
+          "failed": []
+        },
+        "PASS_TO_PASS": {
+          "passed": 80,
+          "failed": []
+        }
+      }
+    },
+    "candidate_source_sha256": "090c68fc056fb99c7670cc6f38a60f25f05cef002cacc72c64d7429eda3b062f"
+  }
+}

@@ -1,0 +1,13 @@
+batch,task,policy,status,checks_pass,submitted_and_pass,steps,edit_errors,prompt_bytes,input_tokens,cached_input_tokens,output_tokens,seconds
+live,singleton,compact,step_limit,1,0,6,1,29951,85226,64256,1324,94.8
+live,singleton,dedup,submitted,1,1,3,0,13586,42250,31104,900,54.24
+live,singleton,full,step_limit,1,0,6,2,42833,88555,64256,1481,100.54
+live,singleton,window,step_limit,1,0,6,1,21512,82909,66304,1306,101.25
+live,windowed,compact,submitted,1,1,3,0,4504,40000,31104,70,38.65
+live,windowed,dedup,submitted,1,1,3,0,6152,40563,31104,70,43.76
+live,windowed,full,submitted,1,1,3,0,6152,40559,31104,70,59.82
+live,windowed,window,submitted,1,1,3,0,4504,39994,33408,70,48.9
+repeat,singleton,compact,step_limit,1,0,6,2,31399,85664,64256,2827,116.99
+repeat,singleton,dedup,submitted,1,1,6,1,41606,88277,68352,1298,90.4
+repeat,singleton,full,submitted,1,1,4,0,17516,56032,45568,389,56.16
+repeat,singleton,window,submitted,1,1,3,0,9977,41293,33152,887,52.1

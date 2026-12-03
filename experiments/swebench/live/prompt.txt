@@ -1,0 +1,1 @@
+Fix modulo simplification in sympy/core/mod.py. For an integer symbol i, Mod(3*i, 2) should simplify to Mod(i, 2). Today the expression remains unchanged. Preserve existing modulo behavior, including symbolic, non-integer and floating-point inputs. You have the original mod.py. Submit your change.

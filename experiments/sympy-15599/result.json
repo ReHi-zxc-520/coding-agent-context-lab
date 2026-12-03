@@ -1,0 +1,87 @@
+{
+  "instance_id": "sympy__sympy-15599",
+  "keep": 3,
+  "full_bytes": 350119,
+  "dedup_bytes": 289369,
+  "window_bytes": 174393,
+  "steps": [
+    {
+      "step": 1,
+      "full_bytes": 6414,
+      "dedup_bytes": 6414,
+      "window_bytes": 6414
+    },
+    {
+      "step": 2,
+      "full_bytes": 8270,
+      "dedup_bytes": 8270,
+      "window_bytes": 8270
+    },
+    {
+      "step": 3,
+      "full_bytes": 15167,
+      "dedup_bytes": 15167,
+      "window_bytes": 15167
+    },
+    {
+      "step": 4,
+      "full_bytes": 17923,
+      "dedup_bytes": 17923,
+      "window_bytes": 17923
+    },
+    {
+      "step": 5,
+      "full_bytes": 24765,
+      "dedup_bytes": 18015,
+      "window_bytes": 22909
+    },
+    {
+      "step": 6,
+      "full_bytes": 26854,
+      "dedup_bytes": 20104,
+      "window_bytes": 18101
+    },
+    {
+      "step": 7,
+      "full_bytes": 33966,
+      "dedup_bytes": 27216,
+      "window_bytes": 22457
+    },
+    {
+      "step": 8,
+      "full_bytes": 35037,
+      "dedup_bytes": 28287,
+      "window_bytes": 16686
+    },
+    {
+      "step": 9,
+      "full_bytes": 35601,
+      "dedup_bytes": 28851,
+      "window_bytes": 15161
+    },
+    {
+      "step": 10,
+      "full_bytes": 35869,
+      "dedup_bytes": 29119,
+      "window_bytes": 8317
+    },
+    {
+      "step": 11,
+      "full_bytes": 36202,
+      "dedup_bytes": 29452,
+      "window_bytes": 7579
+    },
+    {
+      "step": 12,
+      "full_bytes": 36389,
+      "dedup_bytes": 29639,
+      "window_bytes": 7202
+    },
+    {
+      "step": 13,
+      "full_bytes": 37662,
+      "dedup_bytes": 30912,
+      "window_bytes": 8207
+    }
+  ]
+}

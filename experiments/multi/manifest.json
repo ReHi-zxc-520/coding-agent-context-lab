@@ -1,0 +1,67 @@
+{
+  "repository": "tarsur385/swebench-verified-trajectories",
+  "revision": "773748a7c1222e8a642a7059821498e14293562a",
+  "model": "gpt-5-mini",
+  "samples": [
+    {
+      "instance_id": "astropy__astropy-7166",
+      "sha256": "956b9358e575af5224522ccc80f42bb9b7d23e4d3c0f8edfe99b7fb7ab9c80b1"
+    },
+    {
+      "instance_id": "astropy__astropy-7336",
+      "sha256": "b3cb1c32fd75f3d98d3cca36e7fce66b9edc6e470ee8a5a5d7bf864a8da5d9a9"
+    },
+    {
+      "instance_id": "astropy__astropy-7606",
+      "sha256": "505eb4d07ab61127a9ad2a23d8ade9bedac5f45adbadd086817a27f2fefc90fe"
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-13989",
+      "sha256": "03023056820cc1d7caac99ff630a68cc683ccbcf56773133e07c7cd488ebce97"
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-14623",
+      "sha256": "c1b10718cc0f4672491b6b33dfd749ca181986552c1469693b424424f7430aa3"
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-20488",
+      "sha256": "75d6e7df493d6a6ac21f640fc094dd2094ea0ddc4accfa5d260daa6f43cbbea2"
+    },
+    {
+      "instance_id": "pydata__xarray-2905",
+      "sha256": "f4137dda2b163d8a5c4720900eef67ba6b76e3911a5832d112f5ceaf8f2861f7"
+    },
+    {
+      "instance_id": "pydata__xarray-3095",
+      "sha256": "9cf3178091449db6bff3f77afb032bcf441448a61b100b42e3864f16181ffd21"
+    },
+    {
+      "instance_id": "pydata__xarray-3151",
+      "sha256": "e141bfdc5a3b29f93cb4373f25a99b4d3800887ce65736bc40af1b0987b74c41"
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-10297",
+      "sha256": "bd87394d3e50c3f6c64d465c404b6f510806ca1349c7ded61d4a7bc76ccda876"
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-10844",
+      "sha256": "6076a5e6d8facb171333585fe8956f265d9a4bd34ad36b3cb64ca00e0afce5bd"
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-9288",
+      "sha256": "f74b9801d518569ac681a6826bcb9dedc1ef58026509d639c2838819904b8f90"
+    },
+    {
+      "instance_id": "sympy__sympy-11618",
+      "sha256": "e70dae450025becd5eedcb5f8ef9b95d50061817c78c33bee9e6b568e0f820b5"
+    },
+    {
+      "instance_id": "sympy__sympy-12096",
+      "sha256": "2eff849e2e1e6f2d0c7997b3f6e45eef3c95d83facc6d1b33fff5471e077ffa8"
+    },
+    {
+      "instance_id": "sympy__sympy-12419",
+      "sha256": "299f2a2ef79a8c6d2e07c2142eebfaa124959c4542b46db791f9fba22e4d2d0a"
+    }
+  ]
+}

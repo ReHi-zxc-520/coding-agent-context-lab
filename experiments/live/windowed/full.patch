@@ -1,0 +1,11 @@
+--- a/task.py
++++ b/task.py
+@@ -46,6 +46,8 @@
+             yield tuple(window)
+ 
+     size = len(window)
++    if size == 0:
++        return
+     if size < n:
+         yield tuple(chain(window, repeat(fillvalue, n - size)))
+     elif 0 < i < min(step, n):

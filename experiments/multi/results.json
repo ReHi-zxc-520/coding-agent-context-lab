@@ -1,0 +1,257 @@
+{
+  "window_rounds": 3,
+  "tasks": 15,
+  "replies": 270,
+  "source_resolved": 7,
+  "requests_with_extra_failed_round": 37,
+  "totals": {
+    "full_bytes": 8357131,
+    "window_bytes": 3329488,
+    "dedup_bytes": 8343322,
+    "compact_bytes": 3388260
+  },
+  "savings": {
+    "window_bytes": {
+      "pooled_percent": 60.16,
+      "median_task_percent": 50.574,
+      "tasks_with_strict_savings": 15
+    },
+    "dedup_bytes": {
+      "pooled_percent": 0.165,
+      "median_task_percent": 0.0,
+      "tasks_with_strict_savings": 4
+    },
+    "compact_bytes": {
+      "pooled_percent": 59.457,
+      "median_task_percent": 49.692,
+      "tasks_with_strict_savings": 15
+    }
+  },
+  "runs": [
+    {
+      "instance_id": "astropy__astropy-7166",
+      "original_resolved": false,
+      "replies": 20,
+      "requests_with_extra_failed_round": 4,
+      "full_bytes": 620621,
+      "window_bytes": 231338,
+      "dedup_bytes": 620621,
+      "compact_bytes": 242238,
+      "percent_saved": {
+        "window_bytes": 62.725,
+        "dedup_bytes": 0.0,
+        "compact_bytes": 60.968
+      }
+    },
+    {
+      "instance_id": "astropy__astropy-7336",
+      "original_resolved": true,
+      "replies": 11,
+      "requests_with_extra_failed_round": 2,
+      "full_bytes": 224872,
+      "window_bytes": 130343,
+      "dedup_bytes": 224872,
+      "compact_bytes": 132439,
+      "percent_saved": {
+        "window_bytes": 42.037,
+        "dedup_bytes": 0.0,
+        "compact_bytes": 41.105
+      }
+    },
+    {
+      "instance_id": "astropy__astropy-7606",
+      "original_resolved": false,
+      "replies": 11,
+      "requests_with_extra_failed_round": 1,
+      "full_bytes": 133314,
+      "window_bytes": 93375,
+      "dedup_bytes": 133314,
+      "compact_bytes": 94008,
+      "percent_saved": {
+        "window_bytes": 29.959,
+        "dedup_bytes": 0.0,
+        "compact_bytes": 29.484
+      }
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-13989",
+      "original_resolved": true,
+      "replies": 18,
+      "requests_with_extra_failed_round": 4,
+      "full_bytes": 379588,
+      "window_bytes": 193022,
+      "dedup_bytes": 378723,
+      "compact_bytes": 195942,
+      "percent_saved": {
+        "window_bytes": 49.15,
+        "dedup_bytes": 0.228,
+        "compact_bytes": 48.38
+      }
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-14623",
+      "original_resolved": false,
+      "replies": 25,
+      "requests_with_extra_failed_round": 4,
+      "full_bytes": 899284,
+      "window_bytes": 320555,
+      "dedup_bytes": 898308,
+      "compact_bytes": 326639,
+      "percent_saved": {
+        "window_bytes": 64.354,
+        "dedup_bytes": 0.109,
+        "compact_bytes": 63.678
+      }
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-20488",
+      "original_resolved": false,
+      "replies": 16,
+      "requests_with_extra_failed_round": 1,
+      "full_bytes": 554301,
+      "window_bytes": 232836,
+      "dedup_bytes": 554301,
+      "compact_bytes": 234602,
+      "percent_saved": {
+        "window_bytes": 57.995,
+        "dedup_bytes": 0.0,
+        "compact_bytes": 57.676
+      }
+    },
+    {
+      "instance_id": "pydata__xarray-2905",
+      "original_resolved": false,
+      "replies": 13,
+      "requests_with_extra_failed_round": 3,
+      "full_bytes": 326240,
+      "window_bytes": 168005,
+      "dedup_bytes": 326240,
+      "compact_bytes": 171758,
+      "percent_saved": {
+        "window_bytes": 48.503,
+        "dedup_bytes": 0.0,
+        "compact_bytes": 47.352
+      }
+    },
+    {
+      "instance_id": "pydata__xarray-3095",
+      "original_resolved": true,
+      "replies": 30,
+      "requests_with_extra_failed_round": 2,
+      "full_bytes": 1085393,
+      "window_bytes": 365423,
+      "dedup_bytes": 1085393,
+      "compact_bytes": 367434,
+      "percent_saved": {
+        "window_bytes": 66.333,
+        "dedup_bytes": 0.0,
+        "compact_bytes": 66.147
+      }
+    },
+    {
+      "instance_id": "pydata__xarray-3151",
+      "original_resolved": true,
+      "replies": 13,
+      "requests_with_extra_failed_round": 1,
+      "full_bytes": 281720,
+      "window_bytes": 154649,
+      "dedup_bytes": 281720,
+      "compact_bytes": 155613,
+      "percent_saved": {
+        "window_bytes": 45.105,
+        "dedup_bytes": 0.0,
+        "compact_bytes": 44.763
+      }
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-10297",
+      "original_resolved": true,
+      "replies": 18,
+      "requests_with_extra_failed_round": 0,
+      "full_bytes": 490572,
+      "window_bytes": 208762,
+      "dedup_bytes": 490572,
+      "compact_bytes": 208762,
+      "percent_saved": {
+        "window_bytes": 57.445,
+        "dedup_bytes": 0.0,
+        "compact_bytes": 57.445
+      }
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-10844",
+      "original_resolved": true,
+      "replies": 13,
+      "requests_with_extra_failed_round": 0,
+      "full_bytes": 397713,
+      "window_bytes": 200128,
+      "dedup_bytes": 396513,
+      "compact_bytes": 200128,
+      "percent_saved": {
+        "window_bytes": 49.68,
+        "dedup_bytes": 0.302,
+        "compact_bytes": 49.68
+      }
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-9288",
+      "original_resolved": true,
+      "replies": 19,
+      "requests_with_extra_failed_round": 2,
+      "full_bytes": 529346,
+      "window_bytes": 261633,
+      "dedup_bytes": 518578,
+      "compact_bytes": 266302,
+      "percent_saved": {
+        "window_bytes": 50.574,
+        "dedup_bytes": 2.034,
+        "compact_bytes": 49.692
+      }
+    },
+    {
+      "instance_id": "sympy__sympy-11618",
+      "original_resolved": false,
+      "replies": 9,
+      "requests_with_extra_failed_round": 0,
+      "full_bytes": 144066,
+      "window_bytes": 99186,
+      "dedup_bytes": 144066,
+      "compact_bytes": 99186,
+      "percent_saved": {
+        "window_bytes": 31.152,
+        "dedup_bytes": 0.0,
+        "compact_bytes": 31.152
+      }
+    },
+    {
+      "instance_id": "sympy__sympy-12096",
+      "original_resolved": false,
+      "replies": 17,
+      "requests_with_extra_failed_round": 1,
+      "full_bytes": 603882,
+      "window_bytes": 221962,
+      "dedup_bytes": 603882,
+      "compact_bytes": 223167,
+      "percent_saved": {
+        "window_bytes": 63.244,
+        "dedup_bytes": 0.0,
+        "compact_bytes": 63.045
+      }
+    },
+    {
+      "instance_id": "sympy__sympy-12419",
+      "original_resolved": false,
+      "replies": 37,
+      "requests_with_extra_failed_round": 12,
+      "full_bytes": 1686219,
+      "window_bytes": 448271,
+      "dedup_bytes": 1686219,
+      "compact_bytes": 470042,
+      "percent_saved": {
+        "window_bytes": 73.416,
+        "dedup_bytes": 0.0,
+        "compact_bytes": 72.124
+      }
+    }
+  ]
+}

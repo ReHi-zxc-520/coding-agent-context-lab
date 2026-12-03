@@ -1,0 +1,36 @@
+{
+  "case": "old_success",
+  "policy": "window",
+  "keep": 1,
+  "model": "gpt-6.2-sol",
+  "expected_id": "76b626fa9b6e3f5ccb52",
+  "returned_id": "unknown",
+  "matches": false,
+  "id_visible": false,
+  "submitted_history": [
+    {
+      "role": "system",
+      "content": "You inspect recorded tool messages. For your final response return exactly {\"id\":\"<audit id>\"}, or {\"id\":\"unknown\"} when you cannot see that ID. Never use external tools; never invent an identifier."
+    },
+    {
+      "role": "user",
+      "content": "Report the exact audit_id from the earlier operation on target A. The final operation was on target B."
+    },
+    {
+      "role": "assistant",
+      "content": "inspect target B"
+    },
+    {
+      "role": "tool",
+      "content": "OK. target B has 8 entries."
+    }
+  ],
+  "prompt_sha256": "37e58a45b1913974e308218d789bc5966e91f5ef9db65764100029957e3d9079",
+  "usage": {
+    "input_tokens": 13045,
+    "cached_input_tokens": 10368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 9,
+    "reasoning_output_tokens": 0
+  }
+}

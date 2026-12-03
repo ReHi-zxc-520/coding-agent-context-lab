@@ -1,0 +1,1 @@
+Fix the Python function windowed in task.py. For a positive window width, an empty iterable should produce no windows. Currently list(windowed((), 2)) gives [(None, None)] and should give []. Preserve the public API, lazy iteration, zero-width behavior, and padding of short nonempty inputs. Submit a change to task.py.

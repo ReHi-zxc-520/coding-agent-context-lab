@@ -3,6 +3,8 @@ import argparse
 import json
 from pathlib import Path
 
+from policies import deduplicate_observation, is_tool_error_feedback, select_history
+
 
 def message_bytes(message):
     """Count text, tool names and arguments; exclude IDs and exporter metadata."""
@@ -22,19 +24,7 @@ def message_bytes(message):
     return size
 
 
-def deduplicate_observation(message, position, first_seen):
-    """Keep the original response in history. Reference it on exact repeats."""
-    content = message.get("content")
-    if message["role"] != "tool" or not isinstance(content, str) or not content:
-        return message
-    original = first_seen.setdefault(content, position)
-    marker = f"[Same tool output as message {original} (1-based)]"
-    if original == position or len(marker.encode()) >= len(content.encode()):
-        return message
-    return {**message, "content": marker}
-
-
-def replay(messages, keep):
+def replay(messages, keep, *, include_compact=False):
     """The task prefix stays pinned. Evict whole assistant/tool rounds together."""
     if keep < 1:
         raise ValueError("keep must be positive")
@@ -53,8 +43,17 @@ def replay(messages, keep):
         if role == "assistant":
             rows.append({"step": len(rows) + 1, "full_bytes": full, "dedup_bytes": dedup,
                          "window_bytes": prefix + sum(rounds[-keep:])})
+            if include_compact:
+                visible = select_history(messages[:index], "compact", keep)
+                rows[-1]["compact_bytes"] = sum(map(message_bytes, visible))
             rounds.append(0)
-        elif role != "tool" or not rounds:
+        elif not rounds and is_tool_error_feedback(message):
+            size = message_bytes(message)
+            prefix += size
+            full += size
+            dedup += size
+            continue
+        elif not rounds or (role != "tool" and not is_tool_error_feedback(message)):
             raise ValueError(f"Unexpected {role!r} message at position {index}")
         size = message_bytes(message)
         rounds[-1] += size
@@ -69,10 +68,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("trajectory", type=Path)
     parser.add_argument("--keep", type=int, default=3, help="prior rounds to retain")
+    parser.add_argument("--include-compact", action="store_true",
+                        help="also measure a window with the latest failed round pinned")
     args = parser.parse_args()
     try:
         trace = json.loads(args.trajectory.read_text(encoding="utf-8"))
-        rows = replay(trace["messages"], args.keep)
+        rows = replay(trace["messages"], args.keep, include_compact=args.include_compact)
     except (OSError, KeyError, ValueError) as error:
         parser.exit(2, f"Replay failed: {error}\n")
     print(json.dumps({
@@ -80,6 +81,7 @@ def main():
         "full_bytes": sum(r["full_bytes"] for r in rows),
         "dedup_bytes": sum(r["dedup_bytes"] for r in rows),
         "window_bytes": sum(r["window_bytes"] for r in rows),
+        **({"compact_bytes": sum(r["compact_bytes"] for r in rows)} if args.include_compact else {}),
         "steps": rows,
     }, indent=2))
 
